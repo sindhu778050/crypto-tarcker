@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTrack - Real-Time Cryptocurrency Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">₿ CryptoTrack</div>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search cryptocurrencies...">
+                <button id="searchBtn">🔍</button>
+            </div>
+
+            <div class="nav-actions">
+                <select id="currencySelect" class="currency-select">
+                    <option value="usd">USD $</option>
+                    <option value="eur">EUR €</option>
+                    <option value="gbp">GBP £</option>
+                    <option value="jpy">JPY ¥</option>
+                    <option value="inr">INR ₹</option>
+                </select>
+                <button class="refresh-btn" id="refreshBtn" title="Refresh Prices">🔄</button>
+                <button class="favorites-btn" id="favoritesBtn" title="View Favorites">⭐</button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+            </div>
+
+            <button class="hamburger" id="hamburger">☰</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" id="closeMenu">✕</button>
+        <div class="mobile-controls">
+            <select id="mobileCurrencySelect" class="currency-select">
+                <option value="usd">USD $</option>
+                <option value="eur">EUR €</option>
+                <option value="gbp">GBP £</option>
+                <option value="jpy">JPY ¥</option>
+                <option value="inr">INR ₹</option>
+            </select>
+            <input type="text" id="mobileSearchInput" placeholder="Search crypto...">
+            <button id="mobileSearchBtn">🔍</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Total Market Cap</span>
+                <span class="stat-value" id="totalMarketCap">Loading...</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">24h Volume</span>
+                <span class="stat-value" id="totalVolume">Loading...</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">BTC Dominance</span>
+                <span class="stat-value" id="btcDominance">Loading...</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Last Updated</span>
+                <span class="stat-value" id="lastUpdated">Just now</span>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="tab-btn active" data-filter="all">All Coins</button>
+            <button class="tab-btn" data-filter="favorites">Favorites</button>
+            <button class="tab-btn" data-filter="gainers">Top Gainers</button>
+            <button class="tab-btn" data-filter="losers">Top Losers</button>
+        </div>
+
+        <!-- Crypto Grid -->
+        <div class="crypto-grid" id="cryptoGrid">
+            <!-- Crypto cards will be dynamically loaded here -->
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading cryptocurrency data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage" style="display: none;">
+            <p>⚠️ Unable to fetch cryptocurrency data.</p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 1rem 0;">This could be due to:</p>
+            <ul style="text-align: left; max-width: 400px; margin: 0 auto 1rem; color: var(--text-secondary);">
+                <li>Network connection issues</li>
+                <li>CoinGecko API rate limits</li>
+                <li>Browser blocking the request</li>
+            </ul>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button onclick="location.reload()">Retry</button>
+                <button onclick="loadDemoData()">Load Demo Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crypto Detail Modal -->
+    <div class="modal" id="cryptoModal">
+        <div class="modal-content crypto-modal">
+            <button class="close-modal" id="closeModal">✕</button>
+            <div class="modal-body" id="cryptoDetails">
+                <!-- Crypto details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
